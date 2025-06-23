@@ -172,6 +172,7 @@ start_server {tags {"introspection"}} {
             repl-backlog-disk-reserve
 	    tls-allowlist
             db-s3-object
+            lua-enable-deprecated-api
         }
 
         if {!$::tls} {
