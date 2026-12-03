@@ -2761,12 +2761,36 @@ void clusterBroadcastPong(int target) {
 /* Send a PUBLISH message.
  *
  * If link is NULL, then the message is broadcasted to the whole cluster. */
+/* Compute the length of a PUBLISH message into '*msglen'. Returns C_ERR if
+ * the channel and message are too large to fit in a cluster bus message.
+ * (Backport of redis/redis@c9c8ba4a0, 7.2.17.) */
+int clusterGetPublishMessageLength(robj *channel, robj *message, uint32_t *msglen) {
+    size_t channel_len = stringObjectLen(channel);
+    size_t message_len = stringObjectLen(message);
+    size_t base_len = sizeof(clusterMsg)-sizeof(union clusterMsgData) +
+                      sizeof(clusterMsgDataPublish) - 8;
+    size_t max_msglen = UINT32_MAX;
+
+    if (channel_len > UINT32_MAX || message_len > UINT32_MAX ||
+        channel_len > max_msglen - base_len ||
+        message_len > max_msglen - base_len - channel_len)
+    {
+        return C_ERR;
+    }
+
+    *msglen = (uint32_t)(base_len + channel_len + message_len);
+    return C_OK;
+}
+
 void clusterSendPublish(clusterLink *link, robj *channel, robj *message) {
     unsigned char *payload;
     clusterMsg buf[1];
     clusterMsg *hdr = (clusterMsg*) buf;
     uint32_t totlen;
     uint32_t channel_len, message_len;
+
+    if (clusterGetPublishMessageLength(channel, message, &totlen) == C_ERR)
+        return;
 
     channel = getDecodedObject(channel);
     message = getDecodedObject(message);

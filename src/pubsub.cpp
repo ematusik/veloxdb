@@ -423,6 +423,13 @@ void punsubscribeCommand(client *c) {
 
 /* PUBLISH <channel> <message> */
 void publishCommand(client *c) {
+    if (g_pserver->cluster_enabled) {
+        uint32_t msglen;
+        if (clusterGetPublishMessageLength(c->argv[1],c->argv[2],&msglen) == C_ERR) {
+            addReplyError(c,"Publish message is too large for cluster propagation");
+            return;
+        }
+    }
     int receivers = pubsubPublishMessage(c->argv[1],c->argv[2]);
     if (g_pserver->cluster_enabled)
         clusterPropagatePublish(c->argv[1],c->argv[2]);

@@ -3597,6 +3597,7 @@ void clusterInit(void);
 extern "C" unsigned short crc16(const char *buf, int len);
 unsigned int keyHashSlot(const char *key, int keylen);
 void clusterCron(void);
+int clusterGetPublishMessageLength(robj *channel, robj *message, uint32_t *msglen);
 void clusterPropagatePublish(robj *channel, robj *message);
 void migrateCloseTimedoutSockets(void);
 void clusterBeforeSleep(void);
