@@ -9,17 +9,17 @@
 annotations:
   images: |
     - name: veloxdb
-      image: ghcr.io/OWNER/veloxdb:6.3.4-velox.1
+      image: ghcr.io/ematusik/veloxdb:6.3.4-velox.1
     - name: veloxdb-shell
-      image: ghcr.io/OWNER/veloxdb-shell:1.0.0
+      image: ghcr.io/ematusik/veloxdb-shell:1.0.0
     - name: veloxdb-exporter
-      image: ghcr.io/OWNER/veloxdb-exporter:1.99.0-velox.1
+      image: ghcr.io/ematusik/veloxdb-exporter:1.99.0-velox.1
   licenses: Apache-2.0
   basedOn: bitnami/keydb 0.5.23
 apiVersion: v2
 appVersion: 6.3.4-velox.1
 description: VeloxDB - security-maintained fork of KeyDB (multithreaded Redis fork with active replication), drop-in compatible with the bitnami/keydb chart.
-home: https://github.com/OWNER/veloxdb
+home: https://github.com/ematusik/veloxdb
 keywords:
 - veloxdb
 - keydb
@@ -28,9 +28,9 @@ keywords:
 - cache
 maintainers:
 - name: VeloxDB maintainers
-  url: https://github.com/OWNER/veloxdb
+  url: https://github.com/ematusik/veloxdb
 name: veloxdb
 sources:
-- https://github.com/OWNER/veloxdb
+- https://github.com/ematusik/veloxdb
 - https://github.com/bitnami/charts/tree/main/bitnami/keydb
 version: 1.0.0

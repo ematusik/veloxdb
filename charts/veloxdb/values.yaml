@@ -93,7 +93,7 @@ diagnosticMode:
 ##
 image:
   registry: ghcr.io
-  repository: OWNER/veloxdb
+  repository: ematusik/veloxdb
   tag: 6.3.4-velox.1
   digest: ""
   ## Specify a imagePullPolicy
@@ -1198,7 +1198,7 @@ metrics:
   ##
   image:
     registry: ghcr.io
-    repository: OWNER/veloxdb-exporter
+    repository: ematusik/veloxdb-exporter
     tag: 1.99.0-velox.1
     digest: ""
     pullPolicy: IfNotPresent
@@ -1488,7 +1488,7 @@ volumePermissions:
   ##
   image:
     registry: ghcr.io
-    repository: OWNER/veloxdb-shell
+    repository: ematusik/veloxdb-shell
     tag: 1.0.0
     pullPolicy: IfNotPresent
     ## Optionally specify an array of imagePullSecrets.

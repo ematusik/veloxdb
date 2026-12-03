@@ -20,10 +20,10 @@ Original KeyDB README: [README-KEYDB.md](README-KEYDB.md).
 
 | Artifact | Replaces | Tag |
 |---|---|---|
-| `ghcr.io/OWNER/veloxdb` | `bitnami/keydb` | `6.3.4-velox.N` |
-| `ghcr.io/OWNER/veloxdb-exporter` | `bitnami/redis-exporter` | `1.99.0-velox.N` |
-| `ghcr.io/OWNER/veloxdb-shell` | `bitnami/os-shell` (subset used by the chart) | `1.0.0` |
-| `oci://ghcr.io/OWNER/charts/veloxdb` | `bitnamicharts/keydb` | `1.x` |
+| `ghcr.io/ematusik/veloxdb` | `bitnami/keydb` | `6.3.4-velox.N` |
+| `ghcr.io/ematusik/veloxdb-exporter` | `bitnami/redis-exporter` | `1.99.0-velox.N` |
+| `ghcr.io/ematusik/veloxdb-shell` | `bitnami/os-shell` (subset used by the chart) | `1.0.0` |
+| `oci://ghcr.io/ematusik/charts/veloxdb` | `bitnamicharts/keydb` | `1.x` |
 
 Images are built for `linux/amd64` and `linux/arm64`, scanned with Trivy (build fails on
 fixable HIGH/CRITICAL), shipped with SBOM + provenance and signed with cosign (keyless).
@@ -36,7 +36,7 @@ coordinates change. With ArgoCD:
 
 ```yaml
 sources:
-- repoURL: <your chart mirror>          # mirror of oci://ghcr.io/OWNER/charts
+- repoURL: <your chart mirror>          # mirror of oci://ghcr.io/ematusik/charts
   chart: <path>/veloxdb
   targetRevision: 1.0.*
   helm:
