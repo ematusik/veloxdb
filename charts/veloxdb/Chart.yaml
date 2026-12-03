@@ -35,3 +35,9 @@ sources:
 - https://github.com/ematusik/veloxdb
 - https://github.com/bitnami/charts/tree/main/bitnami/keydb
 version: 1.0.0
+dependencies:
+- name: common
+  repository: oci://registry-1.docker.io/bitnamicharts
+  tags:
+  - bitnami-common
+  version: 2.x.x
