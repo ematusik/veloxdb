@@ -59,6 +59,8 @@ ARG VELOX_GIT_SHA=00000000
 ARG IMAGE_REVISION=1
 
 LABEL org.opencontainers.image.title="veloxdb" \
+      org.opencontainers.image.source="https://github.com/ematusik/veloxdb" \
+      org.opencontainers.image.url="https://github.com/ematusik/veloxdb" \
       org.opencontainers.image.description="VeloxDB - security-maintained fork of KeyDB 6.3.4, drop-in compatible with bitnami/keydb" \
       org.opencontainers.image.version="${VELOX_VERSION}" \
       org.opencontainers.image.revision="${VELOX_GIT_SHA}" \

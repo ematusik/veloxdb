@@ -1,3 +1,5 @@
+<p align="center"><img src="https://raw.githubusercontent.com/ematusik/veloxdb/velox/6.3/docs/assets/brand/veloxdb-banner.svg" alt="VeloxDB" width="480"></p>
+
 > **VeloxDB fork of the bitnami/keydb chart (0.5.23).** Values, templates and resource names are unchanged; image defaults point to the VeloxDB images and `nameOverride` defaults to `keydb` to keep resource names identical. See the repository README for migration notes.
 
 <!--- app-name: KeyDB -->

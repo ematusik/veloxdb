@@ -10,6 +10,8 @@ ARG BASE_IMAGE=docker.io/library/debian:12-slim
 FROM ${BASE_IMAGE}
 ARG TARGETARCH
 LABEL org.opencontainers.image.title="veloxdb-shell" \
+      org.opencontainers.image.source="https://github.com/ematusik/veloxdb" \
+      org.opencontainers.image.url="https://github.com/ematusik/veloxdb" \
       org.opencontainers.image.description="Minimal helper shell for the VeloxDB chart (bitnami/os-shell compatible subset)" \
       org.opencontainers.image.licenses="Apache-2.0"
 ENV HOME="/" OS_ARCH="${TARGETARCH:-amd64}" OS_FLAVOUR="debian-12" OS_NAME="linux"

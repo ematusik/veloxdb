@@ -20,6 +20,7 @@ apiVersion: v2
 appVersion: 6.3.4-velox.1
 description: VeloxDB - security-maintained fork of KeyDB (multithreaded Redis fork with active replication), drop-in compatible with the bitnami/keydb chart.
 home: https://github.com/ematusik/veloxdb
+icon: https://raw.githubusercontent.com/ematusik/veloxdb/velox/6.3/docs/assets/brand/veloxdb-icon-black.svg
 keywords:
 - veloxdb
 - keydb

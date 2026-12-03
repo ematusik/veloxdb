@@ -1,3 +1,11 @@
+<p align="center">
+  <img src="docs/assets/brand/veloxdb-banner.svg" alt="VeloxDB" width="640">
+</p>
+
+<p align="center">
+  <a href="https://github.com/ematusik/veloxdb/actions/workflows/veloxdb.yml"><img alt="CI" src="https://github.com/ematusik/veloxdb/actions/workflows/veloxdb.yml/badge.svg?branch=velox/6.3"></a>
+</p>
+
 # VeloxDB
 
 **VeloxDB** is a security-maintained fork of [KeyDB](https://github.com/Snapchat/KeyDB)

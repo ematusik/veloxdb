@@ -24,6 +24,8 @@ FROM ${BASE_IMAGE}
 ARG TARGETARCH
 ARG REDIS_EXPORTER_VERSION=v1.99.0
 LABEL org.opencontainers.image.title="veloxdb-exporter" \
+      org.opencontainers.image.source="https://github.com/ematusik/veloxdb" \
+      org.opencontainers.image.url="https://github.com/ematusik/veloxdb" \
       org.opencontainers.image.description="Prometheus exporter for VeloxDB/KeyDB (oliver006/redis_exporter), bitnami/redis-exporter compatible" \
       org.opencontainers.image.licenses="MIT AND Apache-2.0"
 ENV HOME="/" OS_ARCH="${TARGETARCH:-amd64}" OS_FLAVOUR="debian-12" OS_NAME="linux"
