@@ -29,7 +29,23 @@ jobs:
       - name: Build
         run: make -j"$(nproc)" BUILD_TLS=yes USE_SYSTEMD=no NO_MOTD=yes
       - name: Test suite (unit + integration incl. active-replica / multi-master)
-        run: ./runtest --clients 8 --timeout 1800 --skipunit integration/replication-psync-flash
+        # Upstream KeyDB CI ran with --clients 1; 2 keeps timing-sensitive
+        # replication tests stable on 4-vCPU runners.
+        run: ./runtest --clients 2 --timeout 3600 --dont-clean --skipunit integration/replication-psync-flash
+      - name: Server crash reports (if any)
+        if: failure()
+        run: |
+          # signal 6 in integration/logging is an intentional SIGABRT test
+          for f in $(grep -l -E 'crashed by signal|ASSERTION FAILED' tests/tmp/*/stdout 2>/dev/null); do
+            echo "::group::$f"; grep -E -A60 'crashed by signal|ASSERTION FAILED' "$f"; echo "::endgroup::"
+          done
+      - name: Upload test logs
+        if: failure()
+        uses: actions/upload-artifact@v7
+        with:
+          name: test-logs
+          path: tests/tmp/
+          retention-days: 7
 
   chart:
     runs-on: ubuntu-24.04
