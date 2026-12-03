@@ -28,3 +28,10 @@ enum VersionCompareResult compareVersion(struct SymVer *pver);
 #ifdef __cplusplus
 }
 #endif
+
+/* VeloxDB: security-maintained fork of KeyDB. KEYDB_REAL_VERSION is kept at
+ * 6.3.4 on purpose: it is used in the replication/active-replica handshake
+ * and must stay wire-compatible with upstream KeyDB 6.3.4 peers. */
+#ifndef VELOXDB_VERSION
+#define VELOXDB_VERSION "6.3.4-velox.1"
+#endif
