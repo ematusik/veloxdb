@@ -183,7 +183,7 @@ proc tags_acceptable {err_return} {
         }
     }
 
-    if {!$::large_memory && [lsearch $tags "large-memory"] >= 0} {
+    if {!$::large_memory && [lsearch $::tags "large-memory"] >= 0} {
         set err "large memory flag not provided"
         return 0
     }
