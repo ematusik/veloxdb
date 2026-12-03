@@ -3013,6 +3013,13 @@ void readSyncBulkPayload(connection *conn) {
         return;
     }
 
+    /* Defensive hardening analogous to CVE-2026-23631 (redis/redis@80c2b5a0a):
+     * never start processing a full sync payload while a timed out Lua script
+     * is still running, since loading the payload frees/replaces the dataset
+     * underneath the script. The read handler will fire again once the script
+     * finishes. */
+    if (g_pserver->lua_timedout) return;
+
     if (mi->isKeydbFastsync) {
         if (!readSnapshotBulkPayload(conn, mi, rsi))
             return;
