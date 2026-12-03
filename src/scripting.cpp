@@ -57,6 +57,7 @@ static char *libraries_allow_list[] = {
 /* Redis Lua API globals */
 static char *redis_api_allow_list[] = {
     "redis",
+    "keydb", /* KeyDB alias of the redis table */
     "__redis__err__handler", /* error handler for eval, currently located on globals.
                                 Should move to registry. */
     NULL,
