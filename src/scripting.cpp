@@ -58,6 +58,7 @@ static char *libraries_allow_list[] = {
 static char *redis_api_allow_list[] = {
     "redis",
     "keydb", /* KeyDB alias of the redis table */
+    "__redis__compare_helper", /* KeyDB: helper used by luaSortArray() for sorted command output */
     "__redis__err__handler", /* error handler for eval, currently located on globals.
                                 Should move to registry. */
     NULL,
