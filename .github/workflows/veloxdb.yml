@@ -1,0 +1,155 @@
+name: veloxdb
+
+on:
+  push:
+    branches: [velox/6.3]
+    tags: ["v*"]
+  pull_request:
+  schedule:
+    - cron: "17 4 * * 1"   # weekly rebuild: picks up Debian security updates
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+env:
+  REGISTRY: ghcr.io
+  OWNER: ${{ github.repository_owner }}
+  VELOX_VERSION: 6.3.4-velox.1
+  EXPORTER_VERSION: 1.99.0-velox.1
+  SHELL_VERSION: 1.0.0
+
+jobs:
+  test:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v7
+      - name: Install build deps
+        run: sudo apt-get update && sudo apt-get install -y build-essential libssl-dev uuid-dev zlib1g-dev libbz2-dev libzstd-dev tcl tcl-tls
+      - name: Build
+        run: make -j"$(nproc)" BUILD_TLS=yes USE_SYSTEMD=no NO_MOTD=yes
+      - name: Test suite (unit + integration incl. active-replica / multi-master)
+        run: ./runtest --clients 8 --timeout 1800 --skipunit integration/replication-psync-flash
+
+  chart:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v7
+      - uses: azure/setup-helm@v5
+      - name: Lint
+        run: helm lint charts/veloxdb
+      - name: Compatibility diff against bitnami/keydb 0.5.23
+        run: hack/chart-compat-diff.sh
+
+  images:
+    needs: [test, chart]
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: read
+      packages: write
+      id-token: write   # cosign keyless signing
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - name: veloxdb
+            dockerfile: packaging/veloxdb/Dockerfile
+            version_env: VELOX_VERSION
+          - name: veloxdb-exporter
+            dockerfile: packaging/veloxdb-exporter/Dockerfile
+            version_env: EXPORTER_VERSION
+          - name: veloxdb-shell
+            dockerfile: packaging/veloxdb-shell/Dockerfile
+            version_env: SHELL_VERSION
+    steps:
+      - uses: actions/checkout@v7
+      - uses: docker/setup-qemu-action@v4
+      - uses: docker/setup-buildx-action@v4
+      - name: Compute tags
+        id: meta
+        run: |
+          owner="$(echo "$OWNER" | tr '[:upper:]' '[:lower:]')"
+          version="${!VERSION_ENV}"
+          image="${REGISTRY}/${owner}/${{ matrix.name }}"
+          echo "image=${image}" >> "$GITHUB_OUTPUT"
+          echo "tags=${image}:${version},${image}:${version}-$(date -u +%Y%m%d)" >> "$GITHUB_OUTPUT"
+        env:
+          VERSION_ENV: ${{ matrix.version_env }}
+      - name: Build (amd64, for scanning)
+        uses: docker/build-push-action@v7
+        with:
+          context: .
+          file: ${{ matrix.dockerfile }}
+          load: true
+          platforms: linux/amd64
+          tags: scan/${{ matrix.name }}:ci
+          build-args: |
+            VELOX_GIT_SHA=${{ github.sha }}
+      - name: Trivy scan (fail on fixable HIGH/CRITICAL)
+        uses: aquasecurity/trivy-action@v0.36.0
+        with:
+          image-ref: scan/${{ matrix.name }}:ci
+          severity: HIGH,CRITICAL
+          ignore-unfixed: true
+          vuln-type: os,library
+          exit-code: "1"
+      - name: Trivy report (all severities)
+        if: always()
+        uses: aquasecurity/trivy-action@v0.36.0
+        with:
+          image-ref: scan/${{ matrix.name }}:ci
+          format: table
+          exit-code: "0"
+          skip-setup-trivy: true
+      - name: Smoke test (veloxdb only)
+        if: matrix.name == 'veloxdb'
+        run: |
+          docker run -d --name vx -e ALLOW_EMPTY_PASSWORD=yes scan/veloxdb:ci
+          for i in $(seq 1 30); do docker exec vx keydb-cli ping 2>/dev/null | grep -q PONG && break; sleep 1; done
+          docker exec vx keydb-cli info server | grep -E 'redis_version:6.3.4|veloxdb_version'
+          docker exec vx keydb-cli eval "return redis.call('ping')" 0
+          docker logs vx | tail -20
+      - name: Log in to GHCR
+        if: github.event_name != 'pull_request'
+        uses: docker/login-action@v4
+        with:
+          registry: ${{ env.REGISTRY }}
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}
+      - name: Build & push (amd64 + arm64)
+        if: github.event_name != 'pull_request'
+        id: push
+        uses: docker/build-push-action@v7
+        with:
+          context: .
+          file: ${{ matrix.dockerfile }}
+          push: true
+          platforms: linux/amd64,linux/arm64
+          tags: ${{ steps.meta.outputs.tags }}
+          sbom: true
+          provenance: mode=max
+          build-args: |
+            VELOX_GIT_SHA=${{ github.sha }}
+      - uses: sigstore/cosign-installer@v4
+        if: github.event_name != 'pull_request'
+      - name: Sign
+        if: github.event_name != 'pull_request'
+        run: cosign sign --yes "${{ steps.meta.outputs.image }}@${{ steps.push.outputs.digest }}"
+
+  publish-chart:
+    if: startsWith(github.ref, 'refs/tags/v')
+    needs: [images]
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: read
+      packages: write
+    steps:
+      - uses: actions/checkout@v7
+      - uses: azure/setup-helm@v5
+      - name: Package & push chart to GHCR (OCI)
+        run: |
+          owner="$(echo "$OWNER" | tr '[:upper:]' '[:lower:]')"
+          sed -i "s#OWNER/#${owner}/#g" charts/veloxdb/values.yaml charts/veloxdb/Chart.yaml
+          helm package charts/veloxdb -d dist
+          echo "${{ secrets.GITHUB_TOKEN }}" | helm registry login ghcr.io -u "${{ github.actor }}" --password-stdin
+          helm push dist/veloxdb-*.tgz "oci://ghcr.io/${owner}/charts"

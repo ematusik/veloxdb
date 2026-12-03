@@ -1,0 +1,441 @@
+{
+  "@context": "https://openvex.dev/ns/v0.2.0",
+  "@id": "https://github.com/OWNER/veloxdb/vex/veloxdb-6.3.4-velox.1",
+  "author": "VeloxDB maintainers",
+  "timestamp": "2026-12-03T00:00:00Z",
+  "version": 1,
+  "statements": [
+    {
+      "vulnerability": {
+        "name": "CVE-2022-24735"
+      },
+      "products": [
+        {
+          "@id": "pkg:oci/veloxdb?repository_url=ghcr.io/OWNER/veloxdb&tag=6.3.4-velox.1",
+          "identifiers": {
+            "purl": "pkg:generic/veloxdb@6.3.4-velox.1"
+          }
+        }
+      ],
+      "status": "fixed"
+    },
+    {
+      "vulnerability": {
+        "name": "CVE-2022-24736"
+      },
+      "products": [
+        {
+          "@id": "pkg:oci/veloxdb?repository_url=ghcr.io/OWNER/veloxdb&tag=6.3.4-velox.1",
+          "identifiers": {
+            "purl": "pkg:generic/veloxdb@6.3.4-velox.1"
+          }
+        }
+      ],
+      "status": "fixed"
+    },
+    {
+      "vulnerability": {
+        "name": "CVE-2022-24834"
+      },
+      "products": [
+        {
+          "@id": "pkg:oci/veloxdb?repository_url=ghcr.io/OWNER/veloxdb&tag=6.3.4-velox.1",
+          "identifiers": {
+            "purl": "pkg:generic/veloxdb@6.3.4-velox.1"
+          }
+        }
+      ],
+      "status": "fixed"
+    },
+    {
+      "vulnerability": {
+        "name": "CVE-2022-36021"
+      },
+      "products": [
+        {
+          "@id": "pkg:oci/veloxdb?repository_url=ghcr.io/OWNER/veloxdb&tag=6.3.4-velox.1",
+          "identifiers": {
+            "purl": "pkg:generic/veloxdb@6.3.4-velox.1"
+          }
+        }
+      ],
+      "status": "fixed"
+    },
+    {
+      "vulnerability": {
+        "name": "CVE-2023-45145"
+      },
+      "products": [
+        {
+          "@id": "pkg:oci/veloxdb?repository_url=ghcr.io/OWNER/veloxdb&tag=6.3.4-velox.1",
+          "identifiers": {
+            "purl": "pkg:generic/veloxdb@6.3.4-velox.1"
+          }
+        }
+      ],
+      "status": "fixed"
+    },
+    {
+      "vulnerability": {
+        "name": "CVE-2024-31228"
+      },
+      "products": [
+        {
+          "@id": "pkg:oci/veloxdb?repository_url=ghcr.io/OWNER/veloxdb&tag=6.3.4-velox.1",
+          "identifiers": {
+            "purl": "pkg:generic/veloxdb@6.3.4-velox.1"
+          }
+        }
+      ],
+      "status": "fixed"
+    },
+    {
+      "vulnerability": {
+        "name": "CVE-2024-31449"
+      },
+      "products": [
+        {
+          "@id": "pkg:oci/veloxdb?repository_url=ghcr.io/OWNER/veloxdb&tag=6.3.4-velox.1",
+          "identifiers": {
+            "purl": "pkg:generic/veloxdb@6.3.4-velox.1"
+          }
+        }
+      ],
+      "status": "fixed"
+    },
+    {
+      "vulnerability": {
+        "name": "CVE-2024-46981"
+      },
+      "products": [
+        {
+          "@id": "pkg:oci/veloxdb?repository_url=ghcr.io/OWNER/veloxdb&tag=6.3.4-velox.1",
+          "identifiers": {
+            "purl": "pkg:generic/veloxdb@6.3.4-velox.1"
+          }
+        }
+      ],
+      "status": "fixed"
+    },
+    {
+      "vulnerability": {
+        "name": "CVE-2025-21605"
+      },
+      "products": [
+        {
+          "@id": "pkg:oci/veloxdb?repository_url=ghcr.io/OWNER/veloxdb&tag=6.3.4-velox.1",
+          "identifiers": {
+            "purl": "pkg:generic/veloxdb@6.3.4-velox.1"
+          }
+        }
+      ],
+      "status": "fixed"
+    },
+    {
+      "vulnerability": {
+        "name": "CVE-2025-32023"
+      },
+      "products": [
+        {
+          "@id": "pkg:oci/veloxdb?repository_url=ghcr.io/OWNER/veloxdb&tag=6.3.4-velox.1",
+          "identifiers": {
+            "purl": "pkg:generic/veloxdb@6.3.4-velox.1"
+          }
+        }
+      ],
+      "status": "fixed"
+    },
+    {
+      "vulnerability": {
+        "name": "CVE-2025-46817"
+      },
+      "products": [
+        {
+          "@id": "pkg:oci/veloxdb?repository_url=ghcr.io/OWNER/veloxdb&tag=6.3.4-velox.1",
+          "identifiers": {
+            "purl": "pkg:generic/veloxdb@6.3.4-velox.1"
+          }
+        }
+      ],
+      "status": "fixed"
+    },
+    {
+      "vulnerability": {
+        "name": "CVE-2025-46818"
+      },
+      "products": [
+        {
+          "@id": "pkg:oci/veloxdb?repository_url=ghcr.io/OWNER/veloxdb&tag=6.3.4-velox.1",
+          "identifiers": {
+            "purl": "pkg:generic/veloxdb@6.3.4-velox.1"
+          }
+        }
+      ],
+      "status": "fixed"
+    },
+    {
+      "vulnerability": {
+        "name": "CVE-2025-46819"
+      },
+      "products": [
+        {
+          "@id": "pkg:oci/veloxdb?repository_url=ghcr.io/OWNER/veloxdb&tag=6.3.4-velox.1",
+          "identifiers": {
+            "purl": "pkg:generic/veloxdb@6.3.4-velox.1"
+          }
+        }
+      ],
+      "status": "fixed"
+    },
+    {
+      "vulnerability": {
+        "name": "CVE-2025-48367"
+      },
+      "products": [
+        {
+          "@id": "pkg:oci/veloxdb?repository_url=ghcr.io/OWNER/veloxdb&tag=6.3.4-velox.1",
+          "identifiers": {
+            "purl": "pkg:generic/veloxdb@6.3.4-velox.1"
+          }
+        }
+      ],
+      "status": "fixed"
+    },
+    {
+      "vulnerability": {
+        "name": "CVE-2025-49844"
+      },
+      "products": [
+        {
+          "@id": "pkg:oci/veloxdb?repository_url=ghcr.io/OWNER/veloxdb&tag=6.3.4-velox.1",
+          "identifiers": {
+            "purl": "pkg:generic/veloxdb@6.3.4-velox.1"
+          }
+        }
+      ],
+      "status": "fixed"
+    },
+    {
+      "vulnerability": {
+        "name": "CVE-2026-25243"
+      },
+      "products": [
+        {
+          "@id": "pkg:oci/veloxdb?repository_url=ghcr.io/OWNER/veloxdb&tag=6.3.4-velox.1",
+          "identifiers": {
+            "purl": "pkg:generic/veloxdb@6.3.4-velox.1"
+          }
+        }
+      ],
+      "status": "fixed"
+    },
+    {
+      "vulnerability": {
+        "name": "CVE-2022-31144"
+      },
+      "products": [
+        {
+          "@id": "pkg:oci/veloxdb?repository_url=ghcr.io/OWNER/veloxdb&tag=6.3.4-velox.1",
+          "identifiers": {
+            "purl": "pkg:generic/veloxdb@6.3.4-velox.1"
+          }
+        }
+      ],
+      "status": "not_affected",
+      "justification": "vulnerable_code_not_present",
+      "impact_statement": "Code path introduced in Redis 7.x/8.x or in modules not shipped; not present in the KeyDB 6.3 code base."
+    },
+    {
+      "vulnerability": {
+        "name": "CVE-2022-35951"
+      },
+      "products": [
+        {
+          "@id": "pkg:oci/veloxdb?repository_url=ghcr.io/OWNER/veloxdb&tag=6.3.4-velox.1",
+          "identifiers": {
+            "purl": "pkg:generic/veloxdb@6.3.4-velox.1"
+          }
+        }
+      ],
+      "status": "not_affected",
+      "justification": "vulnerable_code_not_present",
+      "impact_statement": "Code path introduced in Redis 7.x/8.x or in modules not shipped; not present in the KeyDB 6.3 code base."
+    },
+    {
+      "vulnerability": {
+        "name": "CVE-2023-36824"
+      },
+      "products": [
+        {
+          "@id": "pkg:oci/veloxdb?repository_url=ghcr.io/OWNER/veloxdb&tag=6.3.4-velox.1",
+          "identifiers": {
+            "purl": "pkg:generic/veloxdb@6.3.4-velox.1"
+          }
+        }
+      ],
+      "status": "not_affected",
+      "justification": "vulnerable_code_not_present",
+      "impact_statement": "Code path introduced in Redis 7.x/8.x or in modules not shipped; not present in the KeyDB 6.3 code base."
+    },
+    {
+      "vulnerability": {
+        "name": "CVE-2023-41053"
+      },
+      "products": [
+        {
+          "@id": "pkg:oci/veloxdb?repository_url=ghcr.io/OWNER/veloxdb&tag=6.3.4-velox.1",
+          "identifiers": {
+            "purl": "pkg:generic/veloxdb@6.3.4-velox.1"
+          }
+        }
+      ],
+      "status": "not_affected",
+      "justification": "vulnerable_code_not_present",
+      "impact_statement": "Code path introduced in Redis 7.x/8.x or in modules not shipped; not present in the KeyDB 6.3 code base."
+    },
+    {
+      "vulnerability": {
+        "name": "CVE-2023-41056"
+      },
+      "products": [
+        {
+          "@id": "pkg:oci/veloxdb?repository_url=ghcr.io/OWNER/veloxdb&tag=6.3.4-velox.1",
+          "identifiers": {
+            "purl": "pkg:generic/veloxdb@6.3.4-velox.1"
+          }
+        }
+      ],
+      "status": "not_affected",
+      "justification": "vulnerable_code_not_present",
+      "impact_statement": "Code path introduced in Redis 7.x/8.x or in modules not shipped; not present in the KeyDB 6.3 code base."
+    },
+    {
+      "vulnerability": {
+        "name": "CVE-2024-31227"
+      },
+      "products": [
+        {
+          "@id": "pkg:oci/veloxdb?repository_url=ghcr.io/OWNER/veloxdb&tag=6.3.4-velox.1",
+          "identifiers": {
+            "purl": "pkg:generic/veloxdb@6.3.4-velox.1"
+          }
+        }
+      ],
+      "status": "not_affected",
+      "justification": "vulnerable_code_not_present",
+      "impact_statement": "Code path introduced in Redis 7.x/8.x or in modules not shipped; not present in the KeyDB 6.3 code base."
+    },
+    {
+      "vulnerability": {
+        "name": "CVE-2024-51741"
+      },
+      "products": [
+        {
+          "@id": "pkg:oci/veloxdb?repository_url=ghcr.io/OWNER/veloxdb&tag=6.3.4-velox.1",
+          "identifiers": {
+            "purl": "pkg:generic/veloxdb@6.3.4-velox.1"
+          }
+        }
+      ],
+      "status": "not_affected",
+      "justification": "vulnerable_code_not_present",
+      "impact_statement": "Code path introduced in Redis 7.x/8.x or in modules not shipped; not present in the KeyDB 6.3 code base."
+    },
+    {
+      "vulnerability": {
+        "name": "CVE-2025-27151"
+      },
+      "products": [
+        {
+          "@id": "pkg:oci/veloxdb?repository_url=ghcr.io/OWNER/veloxdb&tag=6.3.4-velox.1",
+          "identifiers": {
+            "purl": "pkg:generic/veloxdb@6.3.4-velox.1"
+          }
+        }
+      ],
+      "status": "not_affected",
+      "justification": "vulnerable_code_not_present",
+      "impact_statement": "Code path introduced in Redis 7.x/8.x or in modules not shipped; not present in the KeyDB 6.3 code base."
+    },
+    {
+      "vulnerability": {
+        "name": "CVE-2025-46686"
+      },
+      "products": [
+        {
+          "@id": "pkg:oci/veloxdb?repository_url=ghcr.io/OWNER/veloxdb&tag=6.3.4-velox.1",
+          "identifiers": {
+            "purl": "pkg:generic/veloxdb@6.3.4-velox.1"
+          }
+        }
+      ],
+      "status": "not_affected",
+      "justification": "vulnerable_code_not_present",
+      "impact_statement": "Code path introduced in Redis 7.x/8.x or in modules not shipped; not present in the KeyDB 6.3 code base."
+    },
+    {
+      "vulnerability": {
+        "name": "CVE-2025-62507"
+      },
+      "products": [
+        {
+          "@id": "pkg:oci/veloxdb?repository_url=ghcr.io/OWNER/veloxdb&tag=6.3.4-velox.1",
+          "identifiers": {
+            "purl": "pkg:generic/veloxdb@6.3.4-velox.1"
+          }
+        }
+      ],
+      "status": "not_affected",
+      "justification": "vulnerable_code_not_present",
+      "impact_statement": "Code path introduced in Redis 7.x/8.x or in modules not shipped; not present in the KeyDB 6.3 code base."
+    },
+    {
+      "vulnerability": {
+        "name": "CVE-2026-23479"
+      },
+      "products": [
+        {
+          "@id": "pkg:oci/veloxdb?repository_url=ghcr.io/OWNER/veloxdb&tag=6.3.4-velox.1",
+          "identifiers": {
+            "purl": "pkg:generic/veloxdb@6.3.4-velox.1"
+          }
+        }
+      ],
+      "status": "not_affected",
+      "justification": "vulnerable_code_not_present",
+      "impact_statement": "Code path introduced in Redis 7.x/8.x or in modules not shipped; not present in the KeyDB 6.3 code base."
+    },
+    {
+      "vulnerability": {
+        "name": "CVE-2026-25588"
+      },
+      "products": [
+        {
+          "@id": "pkg:oci/veloxdb?repository_url=ghcr.io/OWNER/veloxdb&tag=6.3.4-velox.1",
+          "identifiers": {
+            "purl": "pkg:generic/veloxdb@6.3.4-velox.1"
+          }
+        }
+      ],
+      "status": "not_affected",
+      "justification": "vulnerable_code_not_present",
+      "impact_statement": "Code path introduced in Redis 7.x/8.x or in modules not shipped; not present in the KeyDB 6.3 code base."
+    },
+    {
+      "vulnerability": {
+        "name": "CVE-2026-25589"
+      },
+      "products": [
+        {
+          "@id": "pkg:oci/veloxdb?repository_url=ghcr.io/OWNER/veloxdb&tag=6.3.4-velox.1",
+          "identifiers": {
+            "purl": "pkg:generic/veloxdb@6.3.4-velox.1"
+          }
+        }
+      ],
+      "status": "not_affected",
+      "justification": "vulnerable_code_not_present",
+      "impact_statement": "Code path introduced in Redis 7.x/8.x or in modules not shipped; not present in the KeyDB 6.3 code base."
+    }
+  ]
+}

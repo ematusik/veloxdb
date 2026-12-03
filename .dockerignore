@@ -1,0 +1,16 @@
+.git
+.github
+charts
+packaging/*/README.md
+**/*.o
+**/*.a
+**/*.d
+src/keydb-server
+src/keydb-sentinel
+src/keydb-cli
+src/keydb-benchmark
+src/keydb-check-rdb
+src/keydb-check-aof
+src/keydb-diagnostic-tool
+src/release.h
+tests/tmp

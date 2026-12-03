@@ -1,0 +1,52 @@
+#!/bin/bash
+# VeloxDB: drop-in replacement for bitnami/wait-for-port (Go binary) written in
+# bash, so the image carries no Go runtime (and no Go stdlib CVEs).
+# Supported flags (same as upstream): --host HOST, --state inuse|free,
+# --timeout SECONDS (0 = wait forever). Usage: wait-for-port [flags] PORT
+set -o nounset
+
+host="localhost"
+state="inuse"
+timeout=0
+port=""
+
+while [[ $# -gt 0 ]]; do
+    case "$1" in
+        --host) host="$2"; shift 2 ;;
+        --host=*) host="${1#*=}"; shift ;;
+        --state) state="$2"; shift 2 ;;
+        --state=*) state="${1#*=}"; shift ;;
+        --timeout) timeout="$2"; shift 2 ;;
+        --timeout=*) timeout="${1#*=}"; shift ;;
+        -h|--help) echo "Usage: wait-for-port [--host HOST] [--state inuse|free] [--timeout SECONDS] PORT"; exit 0 ;;
+        -*) echo "wait-for-port: unknown option $1" >&2; exit 2 ;;
+        *) port="$1"; shift ;;
+    esac
+done
+
+if [[ -z "$port" || ! "$port" =~ ^[0-9]+$ ]]; then
+    echo "wait-for-port: a numeric PORT argument is required" >&2
+    exit 2
+fi
+if [[ "$state" != "inuse" && "$state" != "free" ]]; then
+    echo "wait-for-port: --state must be 'inuse' or 'free'" >&2
+    exit 2
+fi
+
+port_in_use() {
+    timeout 2 bash -c "exec 3<>/dev/tcp/${host}/${port}" 2>/dev/null
+}
+
+start=$SECONDS
+while true; do
+    if port_in_use; then
+        [[ "$state" == "inuse" ]] && exit 0
+    else
+        [[ "$state" == "free" ]] && exit 0
+    fi
+    if [[ "$timeout" -gt 0 && $((SECONDS - start)) -ge "$timeout" ]]; then
+        echo "wait-for-port: timeout waiting for ${host}:${port} to be ${state}" >&2
+        exit 1
+    fi
+    sleep 1
+done

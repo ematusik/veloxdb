@@ -1,0 +1,7 @@
+# Upstream defaults, with images pinned identically for both charts.
+global:
+  security:
+    allowInsecureImages: true
+image: {registry: registry.example.com, repository: keydb, tag: test}
+metrics: {image: {registry: registry.example.com, repository: redis-exporter, tag: test}}
+volumePermissions: {image: {registry: registry.example.com, repository: os-shell, tag: test}}
